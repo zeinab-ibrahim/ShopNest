@@ -26,9 +26,9 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <Hero product={products[0]} />
+      <Hero products={products} />
 
-      {/* Features */}
+      {/* Products Slider */}
       <FeatureStrip />
 
       {/* Categories */}
@@ -41,7 +41,8 @@ function Home() {
           {categories
             .filter((cat) => cat !== "All")
             .map((category) => (
-              <div className="col-6 col-md-4 col-lg-2" key={category}>
+              <div className="col-6 col-md-3" key={category}>
+                {" "}
                 <CategoryCard
                   category={{
                     name: category,
@@ -52,8 +53,7 @@ function Home() {
         </div>
       </section>
 
-      {/* Products */}
-
+      {/* Best Selling */}
       <section className="container my-5">
         <div className="d-flex justify-content-between align-items-center mb-4">
           <h2 className="fw-bold">Best Selling Products</h2>

@@ -4,21 +4,36 @@
 
 function Badge({ children, bg }) {
   return (
-    <svg width="42" height="28" viewBox="0 0 42 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg
+      width="42"
+      height="28"
+      viewBox="0 0 42 28"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
       <rect width="42" height="28" rx="5" fill={bg} />
       {children}
     </svg>
-  )
+  );
 }
 
 export function VisaIcon() {
   return (
     <Badge bg="#1A1F71">
-      <text x="21" y="18.5" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="11" fontWeight="700" fontStyle="italic" fill="#ffffff">
+      <text
+        x="21"
+        y="18.5"
+        textAnchor="middle"
+        fontFamily="Arial, sans-serif"
+        fontSize="11"
+        fontWeight="700"
+        fontStyle="italic"
+        fill="#ffffff"
+      >
         VISA
       </text>
     </Badge>
-  )
+  );
 }
 
 export function MastercardIcon() {
@@ -28,24 +43,40 @@ export function MastercardIcon() {
       <circle cx="25" cy="14" r="8" fill="#F79E1B" />
       <path d="M21 7.7a8 8 0 0 1 0 12.6 8 8 0 0 1 0-12.6Z" fill="#FF5F00" />
     </Badge>
-  )
+  );
 }
 
 export function PayPalIcon() {
   return (
     <Badge bg="#ffffff">
-      <text x="21" y="18.5" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="9.5" fontWeight="700" fill="#003087">
+      <text
+        x="21"
+        y="18.5"
+        textAnchor="middle"
+        fontFamily="Arial, sans-serif"
+        fontSize="9.5"
+        fontWeight="700"
+        fill="#003087"
+      >
         Pay
         <tspan fill="#009cde">Pal</tspan>
       </text>
     </Badge>
-  )
+  );
 }
 
 export function ApplePayIcon() {
   return (
     <Badge bg="#000000">
-      <text x="21" y="18" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="9" fontWeight="600" fill="#ffffff">
+      <text
+        x="21"
+        y="18"
+        textAnchor="middle"
+        fontFamily="Arial, sans-serif"
+        fontSize="9"
+        fontWeight="600"
+        fill="#ffffff"
+      >
         Pay
       </text>
       <path
@@ -57,15 +88,23 @@ export function ApplePayIcon() {
         fill="#ffffff"
       />
     </Badge>
-  )
+  );
 }
 
 export function GPayIcon() {
   return (
     <Badge bg="#ffffff">
-      <text x="21" y="18.5" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="9.5" fontWeight="700" fill="#5F6368">
+      <text
+        x="21"
+        y="18.5"
+        textAnchor="middle"
+        fontFamily="Arial, sans-serif"
+        fontSize="9.5"
+        fontWeight="700"
+        fill="#5F6368"
+      >
         <tspan fill="#4285F4">G</tspan> Pay
       </text>
     </Badge>
-  )
+  );
 }

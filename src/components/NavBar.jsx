@@ -1,14 +1,19 @@
-import { Link } from "react-router-dom";
-import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { useProducts } from "../hooks/useProducts";
 import { useWishlist } from "../context/WishlistContext";
+import useAuth from "../hooks/useAuth";
 
 function Navbar({ cartCount = 0 }) {
-  const [searchOpen, setSearchOpen] = useState(false);
-
-  const { categories, searchTerm, setSearchTerm } = useProducts();
-
+  const { categories } = useProducts();
   const { wishlist } = useWishlist();
+
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate("/login", { replace: true });
+  }
 
   return (
     <header className="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
@@ -19,6 +24,7 @@ function Navbar({ cartCount = 0 }) {
 
         <button
           className="navbar-toggler"
+          type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbar"
         >
@@ -43,6 +49,7 @@ function Navbar({ cartCount = 0 }) {
               <a
                 className="nav-link dropdown-toggle"
                 href="#"
+                role="button"
                 data-bs-toggle="dropdown"
               >
                 Categories
@@ -66,66 +73,32 @@ function Navbar({ cartCount = 0 }) {
           </ul>
 
           <div className="d-flex align-items-center gap-3">
-            {searchOpen && (
-              <input
-                type="text"
-                className="form-control"
-                placeholder="Search..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                style={{
-                  width: 220,
-                }}
-              />
-            )}
-
-            <button
-              className="btn btn-light"
-              onClick={() => setSearchOpen(!searchOpen)}
-            >
-              <i className="bi bi-search"></i>
-            </button>
-
             {/* Wishlist */}
-
             <Link to="/favorites" className="btn btn-light position-relative">
               <i className="bi bi-heart"></i>
 
               {wishlist.length > 0 && (
-                <span
-                  className="
-                  position-absolute 
-                  top-0 
-                  start-100 
-                  translate-middle 
-                  badge 
-                  rounded-pill 
-                  bg-danger"
-                >
+                <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                   {wishlist.length}
                 </span>
               )}
             </Link>
 
             {/* Cart */}
-
             <button className="btn btn-warning position-relative">
               <i className="bi bi-cart3"></i>
 
               {cartCount > 0 && (
-                <span
-                  className="
-                  position-absolute 
-                  top-0 
-                  start-100 
-                  translate-middle 
-                  badge 
-                  rounded-pill 
-                  bg-danger"
-                >
+                <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                   {cartCount}
                 </span>
               )}
+            </button>
+
+            {/* Logout */}
+            <button className="btn btn-outline-danger" onClick={handleLogout}>
+              <i className="bi bi-box-arrow-right me-2"></i>
+              Logout
             </button>
           </div>
         </div>

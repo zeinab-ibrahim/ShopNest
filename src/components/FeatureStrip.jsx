@@ -1,63 +1,70 @@
+import { Link } from "react-router-dom";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+
+import "swiper/css";
+
+import { useProducts } from "../hooks/useProducts";
+
 function FeatureStrip() {
-  const features = [
-    {
-      icon: "bi-truck",
-      title: "Free Shipping",
-      subtitle: "On orders over $99",
-    },
-    {
-      icon: "bi-arrow-repeat",
-      title: "Easy Returns",
-      subtitle: "30 Days Return",
-    },
-    {
-      icon: "bi-shield-check",
-      title: "Secure Payment",
-      subtitle: "100% Protected",
-    },
-    {
-      icon: "bi-headset",
-      title: "24/7 Support",
-      subtitle: "Dedicated Support",
-    },
-  ];
+  const { products } = useProducts();
 
   return (
     <section className="container my-5">
-      <div className="row g-4">
-        {features.map((item, index) => (
-          <div className="col-lg-3 col-md-6" key={index}>
-            <div
-              className="bg-white shadow-sm rounded-4 p-4 h-100 text-center"
-              style={{
-                transition: ".3s",
-              }}
+      <Swiper
+        modules={[Autoplay]}
+        spaceBetween={20}
+        slidesPerView={2}
+        loop={true}
+        autoplay={{
+          delay: 0,
+          disableOnInteraction: false,
+        }}
+        speed={3500}
+        breakpoints={{
+          576: {
+            slidesPerView: 2,
+          },
+          768: {
+            slidesPerView: 3,
+          },
+          992: {
+            slidesPerView: 5,
+          },
+        }}
+      >
+        {products.map((product) => (
+          <SwiperSlide key={product.id}>
+            <Link
+              to={`/product/${product.id}`}
+              className="text-decoration-none text-dark"
             >
               <div
-                className="mx-auto mb-3 d-flex justify-content-center align-items-center"
+                className="card border-0 shadow-sm rounded-4 p-3 text-center h-100"
                 style={{
-                  width: "70px",
-                  height: "70px",
-                  borderRadius: "50%",
-                  background: "#fff7e8",
+                  cursor: "pointer",
                 }}
               >
-                <i
-                  className={`bi ${item.icon}`}
+                <img
+                  src={product.image}
+                  alt={product.title}
+                  className="img-fluid mx-auto"
                   style={{
-                    fontSize: "30px",
-                    color: "#f6a821",
+                    height: "120px",
+                    objectFit: "contain",
                   }}
-                ></i>
+                />
+
+                <h6 className="fw-bold mt-3">
+                  {product.title.length > 35
+                    ? product.title.substring(0, 35) + "..."
+                    : product.title}
+                </h6>
               </div>
-
-              <h5 className="fw-bold">{item.title}</h5>
-
-              <p className="text-muted mb-0">{item.subtitle}</p>
-            </div>
-          </div>
+            </Link>
+          </SwiperSlide>
         ))}
-      </div>
+      </Swiper>
     </section>
   );
 }
