@@ -1,4 +1,14 @@
 :root {
+  --sn-navy: #16213e;
+  --sn-navy-dark: #0f1626;
+  --sn-gold: #f6a821;
+  --sn-gold-dark: #e0940f;
+  --sn-text-dark: #1c1c1c;
+  --sn-text-muted: #6c757d;
+  --sn-border: #ececec;
+  --sn-bg-soft: #f8f9fb;
+
+  /* من شغلك */
   --color-navy: #0f172a;
   --color-navy-light: #1e293b;
   --color-gold: #f5a623;
@@ -9,11 +19,70 @@
   --color-text-muted: #64748b;
 }
 
+* {
+  box-sizing: border-box;
+}
+
+html,
 body {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    "Poppins",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  color: var(--sn-text-dark);
   background-color: var(--color-bg);
 }
 
+a {
+  text-decoration: none;
+}
+
+.text-gold {
+  color: var(--sn-gold) !important;
+}
+
+.bg-navy {
+  background-color: var(--sn-navy) !important;
+}
+
+.bg-gold {
+  background-color: var(--sn-gold) !important;
+}
+
+.btn-gold {
+  background-color: var(--sn-gold);
+  border-color: var(--sn-gold);
+  color: #1c1c1c;
+  font-weight: 600;
+}
+
+.btn-gold:hover {
+  background-color: var(--sn-gold-dark);
+  border-color: var(--sn-gold-dark);
+  color: #1c1c1c;
+}
+
+.btn-outline-light-navy {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-outline-light-navy:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
 /* Login & Signup */
+
 .card {
   transition: 0.3s;
 }
@@ -37,22 +106,8 @@ body {
   background-color: #e8a400;
 }
 
-/* Gold button */
-.btn-gold {
-  background-color: var(--color-gold);
-  border-color: var(--color-gold);
-  color: var(--color-navy);
-  font-weight: 600;
-}
+/* Product Card */
 
-.btn-gold:hover,
-.btn-gold:focus {
-  background-color: var(--color-gold-dark);
-  border-color: var(--color-gold-dark);
-  color: var(--color-navy);
-}
-
-/* Product card */
 .product-card {
   border-color: var(--color-border);
   border-radius: 1rem;
@@ -76,8 +131,8 @@ body {
 }
 
 .product-card .product-image-wrap img {
-  max-height: 100%;
   max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
   transition: transform 0.2s ease;
 }
@@ -86,7 +141,6 @@ body {
   transform: scale(1.05);
 }
 
-/* Wishlist button */
 .wishlist-btn {
   position: absolute;
   top: 0.9rem;
@@ -106,7 +160,6 @@ body {
   background-color: #fff;
 }
 
-/* Two-line title */
 .text-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -114,7 +167,6 @@ body {
   overflow: hidden;
 }
 
-/* Category button */
 .category-btn {
   border: 1px solid var(--color-border);
   border-radius: 0.6rem;
@@ -137,15 +189,12 @@ body {
   background-color: var(--color-gold);
   border-color: var(--color-gold);
   color: #fff;
-  font-weight: 600;
 }
 
-/* Range slider */
 .form-range {
   accent-color: var(--color-gold);
 }
 
-/* Loading card */
 .skeleton-card {
   height: 320px;
   border-radius: 1rem;
@@ -153,7 +202,6 @@ body {
   animation: skeleton-pulse 1.4s ease-in-out infinite;
 }
 
-/* Loading animation */
 @keyframes skeleton-pulse {
   0%,
   100% {
