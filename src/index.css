@@ -1,7 +1,19 @@
-body {
-  background-color: #f8f9fa;
+:root {
+  --color-navy: #0f172a;
+  --color-navy-light: #1e293b;
+  --color-gold: #f5a623;
+  --color-gold-dark: #dc9016;
+  --color-star: #fbbf24;
+  --color-bg: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-text-muted: #64748b;
 }
 
+body {
+  background-color: var(--color-bg);
+}
+
+/* Login & Signup */
 .card {
   transition: 0.3s;
 }
@@ -23,4 +35,132 @@ body {
 
 .btn-warning:hover {
   background-color: #e8a400;
+}
+
+/* Gold button */
+.btn-gold {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+  background-color: var(--color-gold-dark);
+  border-color: var(--color-gold-dark);
+  color: var(--color-navy);
+}
+
+/* Product card */
+.product-card {
+  border-color: var(--color-border);
+  border-radius: 1rem;
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.product-card:hover {
+  box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.08);
+}
+
+.product-card .product-image-wrap {
+  background-color: var(--color-bg);
+  border-radius: 0.75rem;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-card .product-image-wrap img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.product-card:hover .product-image-wrap img {
+  transform: scale(1.05);
+}
+
+/* Wishlist button */
+.wishlist-btn {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wishlist-btn:hover {
+  background-color: #fff;
+}
+
+/* Two-line title */
+.text-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Category button */
+.category-btn {
+  border: 1px solid var(--color-border);
+  border-radius: 0.6rem;
+  background-color: #fff;
+  color: #334155;
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.category-btn:hover {
+  background-color: #f8fafc;
+}
+
+.category-btn.active {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Range slider */
+.form-range {
+  accent-color: var(--color-gold);
+}
+
+/* Loading card */
+.skeleton-card {
+  height: 320px;
+  border-radius: 1rem;
+  background-color: #e9ecef;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+/* Loading animation */
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
 }
