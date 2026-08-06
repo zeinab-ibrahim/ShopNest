@@ -1,11 +1,16 @@
-import { useState, useMemo } from 'react';
-import { useProducts } from '../hooks/useProducts';
-import ProductCard from '../components/ProductCard';
-import SearchBar from '../components/SearchBar';
-import FilterSidebar from '../components/FilterSidebar';
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
-/* Product listing page */
-export default function ProductListing({ onAddToCart = () => {} }) {
+import { useProducts } from "../hooks/useProducts";
+import ProductCard from "../components/ProductCard";
+import SearchBar from "../components/SearchBar";
+import FilterSidebar from "../components/FilterSidebar";
+
+export default function ProductListing() {
+  const [searchParams] = useSearchParams();
+
+  const categoryFromUrl = searchParams.get("category");
+
   const {
     filteredProducts,
     categories,
@@ -19,8 +24,15 @@ export default function ProductListing({ onAddToCart = () => {} }) {
     setPriceRange,
   } = useProducts();
 
-  /* Wishlist state */
-  const [wishlistIds, setWishlistIds] = useState(() => new Set());
+  const [wishlistIds, setWishlistIds] = useState(new Set());
+
+  useEffect(() => {
+    if (categoryFromUrl) {
+      setSelectedCategory(categoryFromUrl);
+    } else {
+      setSelectedCategory("All");
+    }
+  }, [categoryFromUrl]);
 
   function toggleWishlist(product) {
     setWishlistIds((prev) => {
@@ -37,27 +49,25 @@ export default function ProductListing({ onAddToCart = () => {} }) {
   }
 
   const resultsLabel = useMemo(() => {
-    const count = filteredProducts.length;
-    return `Showing ${count} ${count === 1 ? 'result' : 'results'}`;
-  }, [filteredProducts.length]);
+    return `${filteredProducts.length} Products Found`;
+  }, [filteredProducts]);
 
   return (
     <div className="container py-5">
-      {/* Header */}
-      <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4 gap-3">
+      <div className="d-flex justify-content-between align-items-center mb-5 flex-wrap gap-3">
         <div>
-          <h1 className="fw-bold">All Products</h1>
-          <p className="text-secondary mb-0">{resultsLabel}</p>
+          <h2 className="fw-bold">Shop</h2>
+
+          <p className="text-muted mb-0">{resultsLabel}</p>
         </div>
 
-        <div style={{ maxWidth: '320px', width: '100%' }}>
+        <div style={{ width: 350 }}>
           <SearchBar value={searchTerm} onChange={setSearchTerm} />
         </div>
       </div>
 
-      <div className="row g-4">
-        {/* Filters */}
-        <div className="col-lg-3">
+      <div className="row">
+        <div className="col-lg-3 mb-4">
           <FilterSidebar
             categories={categories}
             selectedCategory={selectedCategory}
@@ -67,53 +77,23 @@ export default function ProductListing({ onAddToCart = () => {} }) {
           />
         </div>
 
-        {/* Products */}
         <div className="col-lg-9">
-          {/* Loading */}
           {isLoading && (
-            <div className="row g-4">
-              {Array.from({ length: 8 }).map((_, i) => (
-                <div key={i} className="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    className="border rounded bg-light placeholder-glow"
-                    style={{ height: '320px' }}
-                  ></div>
-                </div>
-              ))}
+            <div className="text-center py-5">
+              <div className="spinner-border text-warning"></div>
             </div>
           )}
 
-          {/* Error */}
-          {!isLoading && error && (
-            <div className="alert alert-danger text-center">
-              <h5>Couldn't load products.</h5>
-              <p className="mb-0">{error}</p>
-            </div>
-          )}
+          {error && <div className="alert alert-danger">{error}</div>}
 
-          {/* No products */}
-          {!isLoading && !error && filteredProducts.length === 0 && (
-            <div className="border rounded bg-white text-center p-5">
-              <h5>No products match your search or filters.</h5>
-              <p className="text-secondary mb-0">
-                Try clearing the search bar or widening the price range.
-              </p>
-            </div>
-          )}
-
-          {/* Product grid */}
-          {!isLoading && !error && filteredProducts.length > 0 && (
+          {!isLoading && !error && (
             <div className="row g-4">
               {filteredProducts.map((product) => (
-                <div
-                  key={product.id}
-                  className="col-md-6 col-lg-4 col-xl-3"
-                >
+                <div className="col-md-6 col-lg-4 col-xl-4" key={product.id}>
                   <ProductCard
                     product={product}
                     isWishlisted={wishlistIds.has(product.id)}
                     onToggleWishlist={toggleWishlist}
-                    onAddToCart={onAddToCart}
                   />
                 </div>
               ))}

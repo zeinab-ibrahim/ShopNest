@@ -1,14 +1,14 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo } from "react";
 
-const API_URL = 'https://fakestoreapi.com/products';
+const API_URL = "https://fakestoreapi.com/products";
 
 export function useProducts() {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
   const [priceRange, setPriceRange] = useState([0, 1000]);
 
   /* Fetch products */
@@ -34,7 +34,7 @@ export function useProducts() {
       } catch (err) {
         if (!isCancelled) {
           setError(
-            err.message || 'Something went wrong while loading products.'
+            err.message || "Something went wrong while loading products.",
           );
         }
       } finally {
@@ -55,7 +55,7 @@ export function useProducts() {
   /* Categories */
   const categories = useMemo(() => {
     const unique = new Set(products.map((p) => p.category));
-    return ['All', ...Array.from(unique)];
+    return ["All", ...Array.from(unique)];
   }, [products]);
 
   /* Filter products */
@@ -66,7 +66,7 @@ export function useProducts() {
         .includes(searchTerm.trim().toLowerCase());
 
       const matchesCategory =
-        selectedCategory === 'All' || product.category === selectedCategory;
+        selectedCategory === "All" || product.category === selectedCategory;
 
       const matchesPrice =
         product.price >= priceRange[0] && product.price <= priceRange[1];

@@ -1,15 +1,50 @@
-function CategoryCard({ category }) {
-  return (
-    <a href="/" className="sn-category-card text-decoration-none text-dark d-block h-100">
-      <div className="sn-category-thumb">
-        <img src={category.image} alt={category.name} loading="lazy" />
-      </div>
-      <div className="p-3">
-        <p className="mb-1 fw-600 text-truncate">{category.name}</p>
-        <p className="small text-muted mb-0">{category.items} Items</p>
-      </div>
-    </a>
-  )
-}
+import { Link } from "react-router-dom";
 
-export default CategoryCard
+const categoryIcons = {
+  electronics: "bi-laptop",
+  jewelery: "bi-gem",
+  "men's clothing": "bi-person",
+  "women's clothing": "bi-handbag",
+};
+
+export default function CategoryCard({ category }) {
+  const icon = categoryIcons[category.name] || "bi-grid";
+
+  return (
+    <Link
+      to={`/shop?category=${encodeURIComponent(category.name)}`}
+      className="text-decoration-none"
+    >
+      <div
+        className="card border-0 shadow-sm h-100 text-center p-4"
+        style={{
+          borderRadius: "18px",
+          transition: ".3s",
+          cursor: "pointer",
+        }}
+      >
+        <div
+          className="mx-auto mb-3 d-flex align-items-center justify-content-center"
+          style={{
+            width: "90px",
+            height: "90px",
+            borderRadius: "50%",
+            background: "#fff7e8",
+          }}
+        >
+          <i
+            className={`bi ${icon}`}
+            style={{
+              fontSize: "42px",
+              color: "#f6a821",
+            }}
+          ></i>
+        </div>
+
+        <h6 className="fw-bold text-capitalize">{category.name}</h6>
+
+        <small className="text-muted">Browse Products</small>
+      </div>
+    </Link>
+  );
+}

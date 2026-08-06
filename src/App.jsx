@@ -1,4 +1,5 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
+
 import Layout from "./components/Layout";
 
 import Home from "./pages/Home";
@@ -10,26 +11,53 @@ import ProductDetails from "./pages/ProductDetails";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
+import useAuth from "./hooks/useAuth";
+
 function App() {
+  const { user } = useAuth();
+
   return (
     <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
+      {/* البداية */}
+      <Route
+        path="/"
+        element={
+          user ? (
+            <Navigate to="/home" replace />
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
+
+      {/* Login */}
+      <Route
+        path="/login"
+        element={user ? <Navigate to="/home" replace /> : <Login />}
+      />
+
+      {/* Signup */}
+      <Route
+        path="/signup"
+        element={user ? <Navigate to="/home" replace /> : <Signup />}
+      />
+
+      {/* الصفحات المحمية */}
+      <Route
+        element={
+          <ProtectedRoute>
+            <Layout />
+          </ProtectedRoute>
+        }
+      >
+        <Route path="/home" element={<Home />} />
+
         <Route path="/shop" element={<ProductListing />} />
+
         <Route path="/product/:id" element={<ProductDetails />} />
 
-        <Route
-          path="/favorites"
-          element={
-            <ProtectedRoute>
-              <Favorites />
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/favorites" element={<Favorites />} />
       </Route>
-
-      <Route path="/login" element={<Login />} />
-      <Route path="/signup" element={<Signup />} />
     </Routes>
   );
 }

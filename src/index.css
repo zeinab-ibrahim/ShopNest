@@ -201,6 +201,13 @@ a {
   background-color: #e9ecef;
   animation: skeleton-pulse 1.4s ease-in-out infinite;
 }
+.sn-wishlist-btn.active {
+  color: #f6a821;
+}
+
+.sn-wishlist-btn.active svg {
+  fill: #f6a821;
+}
 
 @keyframes skeleton-pulse {
   0%,

@@ -1,58 +1,67 @@
-import Hero from "../components/Hero.jsx";
-import FeatureStrip from "../components/FeatureStrip.jsx";
-import CategoryCard from "../components/CategoryCard.jsx";
-import ProductCard from "../components/ProductCard.jsx";
-import { categories, bestSellingProducts } from "../data/homeData.js";
+import Hero from "../components/Hero";
+import FeatureStrip from "../components/FeatureStrip";
+import CategoryCard from "../components/CategoryCard";
+import ProductCard from "../components/ProductCard";
+import { useProducts } from "../hooks/useProducts";
 
 function Home() {
+  const { products, categories, isLoading, error } = useProducts();
+
+  if (isLoading) {
+    return (
+      <div className="container py-5 text-center">
+        <div className="spinner-border text-warning"></div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="container py-5">
+        <div className="alert alert-danger">{error}</div>
+      </div>
+    );
+  }
+
   return (
     <>
-      {/* Mobile-only search bar, shown above the hero below lg breakpoint */}
-      <div className="container d-lg-none mt-3">
-        <div className="input-group sn-mobile-search-group">
-          <span className="input-group-text bg-white border-end-0">
-            <i className="bi bi-search text-muted"></i>
-          </span>
-          <input
-            type="search"
-            className="form-control border-start-0 sn-mobile-search"
-            placeholder="Search products..."
-            aria-label="Search products"
-          />
-        </div>
-      </div>
+      {/* Hero */}
+      <Hero product={products[0]} />
 
-      <Hero />
+      {/* Features */}
       <FeatureStrip />
 
-      {/* Shop by Category */}
+      {/* Categories */}
       <section className="container my-5">
-        <div className="d-flex align-items-center justify-content-between mb-4">
-          <h2 className="sn-section-title mb-0">Shop by Category</h2>
-          <a href="/" className="sn-view-all">
-            View all &rarr;
-          </a>
+        <div className="d-flex justify-content-between align-items-center mb-4">
+          <h2 className="fw-bold">Shop by Category</h2>
         </div>
-        <div className="row row-cols-4 row-cols-md-4 row-cols-lg-6 g-3 g-md-4">
-          {categories.map((category) => (
-            <div className="col" key={category.id}>
-              <CategoryCard category={category} />
-            </div>
-          ))}
+
+        <div className="row g-4">
+          {categories
+            .filter((cat) => cat !== "All")
+            .map((category) => (
+              <div className="col-6 col-md-4 col-lg-2" key={category}>
+                <CategoryCard
+                  category={{
+                    name: category,
+                  }}
+                />
+              </div>
+            ))}
         </div>
       </section>
 
-      {/* Best Selling Products */}
-      <section className="container my-5 pb-3">
-        <div className="d-flex align-items-center justify-content-between mb-4">
-          <h2 className="sn-section-title mb-0">Best Selling Products</h2>
-          <a href="/" className="sn-view-all">
-            View all &rarr;
-          </a>
+      {/* Products */}
+
+      <section className="container my-5">
+        <div className="d-flex justify-content-between align-items-center mb-4">
+          <h2 className="fw-bold">Best Selling Products</h2>
         </div>
-        <div className="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3 g-md-4">
-          {bestSellingProducts.map((product) => (
-            <div className="col" key={product.id}>
+
+        <div className="row g-4">
+          {products.slice(0, 8).map((product) => (
+            <div className="col-md-6 col-lg-3" key={product.id}>
               <ProductCard product={product} />
             </div>
           ))}

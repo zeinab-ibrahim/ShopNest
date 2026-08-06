@@ -22,7 +22,7 @@ export default function Signup() {
 
     if (success) {
       alert("Account Created Successfully");
-      navigate("/");
+      navigate("/home");
     } else {
       alert("Email already exists");
     }

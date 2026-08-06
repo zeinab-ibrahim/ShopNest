@@ -1,85 +1,116 @@
-import { VisaIcon, MastercardIcon, PayPalIcon, ApplePayIcon, GPayIcon } from './PaymentIcons.jsx'
-
-const shopLinks = ['All Products', 'Electronics', 'Fashion', 'Shoes', 'Bags', 'Beauty']
-const serviceLinks = ['Contact Us', 'Shipping & Delivery', 'Returns & Refunds', "FAQ's", 'Track Order']
-const companyLinks = ['About Us', 'Careers', 'Blog', 'Terms & Conditions', 'Privacy Policy']
-const helpLinks = ['Payment Methods', 'Size Guide', 'Returns', 'Support Center']
-const socialIcons = ['facebook', 'twitter-x', 'instagram', 'youtube']
-
-const linkColumns = [
-  { title: 'Shop', links: shopLinks },
-  { title: 'Customer Service', links: serviceLinks },
-  { title: 'Company', links: companyLinks },
-  { title: 'Help', links: helpLinks },
-]
+import { Link } from "react-router-dom";
+import { useProducts } from "../hooks/useProducts";
+import {
+  VisaIcon,
+  MastercardIcon,
+  PayPalIcon,
+  ApplePayIcon,
+  GPayIcon,
+} from "./PaymentIcons";
 
 function Footer() {
+  const { categories } = useProducts();
+
   return (
-    <footer className="sn-footer pt-5">
-      <div className="container">
-        <div className="row gy-4">
-          {/* Brand */}
-          <div className="col-12 col-sm-6 col-lg-3">
-            <a href="/" className="d-flex align-items-center gap-2 fw-800 fs-5 text-white mb-3">
-              <span className="sn-logo-icon">
-                <i className="bi bi-bag-fill"></i>
-              </span>
-              ShopNest
-            </a>
-            <p className="small mb-3">Your one-stop destination for quality products at the best prices.</p>
-            <p className="small mb-3">Shop more, save more.</p>
-            <div className="d-flex">
-              {socialIcons.map((icon) => (
-                <a key={icon} href="/" className="sn-footer-social" aria-label={icon}>
-                  <i className={`bi bi-${icon}`}></i>
-                </a>
-              ))}
+    <footer
+      className="mt-5 text-light"
+      style={{
+        background: "#0f172a",
+      }}
+    >
+      <div className="container py-5">
+        <div className="row gy-5">
+          {/* Logo */}
+
+          <div className="col-lg-4">
+            <h3 className="fw-bold text-warning mb-3">ShopNest</h3>
+
+            <p className="text-light opacity-75">
+              Shop the latest products with the best prices and fast delivery
+              anywhere.
+            </p>
+
+            <div className="d-flex gap-3 mt-4">
+              <a href="#">
+                <i className="bi bi-facebook fs-5 text-white"></i>
+              </a>
+
+              <a href="#">
+                <i className="bi bi-instagram fs-5 text-white"></i>
+              </a>
+
+              <a href="#">
+                <i className="bi bi-twitter-x fs-5 text-white"></i>
+              </a>
+
+              <a href="#">
+                <i className="bi bi-youtube fs-5 text-white"></i>
+              </a>
             </div>
           </div>
 
-          {/* Link columns */}
-          {linkColumns.map((column) => (
-            <div className="col-6 col-sm-4 col-lg-auto" key={column.title}>
-              <h6>{column.title}</h6>
-              {column.links.map((link) => (
-                <a key={link} href="/" className="sn-footer-link text-nowrap">
-                  {link}
-                </a>
-              ))}
-            </div>
-          ))}
+          {/* Categories */}
+
+          <div className="col-lg-4">
+            <h5 className="mb-3">Categories</h5>
+
+            <ul className="list-unstyled">
+              {categories
+                .filter((c) => c !== "All")
+                .map((category) => (
+                  <li key={category} className="mb-2">
+                    <Link
+                      className="text-decoration-none text-light opacity-75 text-capitalize"
+                      to={`/shop?category=${encodeURIComponent(category)}`}
+                    >
+                      {category}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </div>
 
           {/* Newsletter */}
-          <div className="col-12 col-lg-3">
-            <h6>Subscribe to our newsletter</h6>
-            <p className="small mb-3">Get the latest updates and offers.</p>
-            <form className="d-flex" onSubmit={(e) => e.preventDefault()}>
+
+          <div className="col-lg-4">
+            <h5 className="mb-3">Newsletter</h5>
+
+            <p className="opacity-75">
+              Subscribe to receive new offers and products.
+            </p>
+
+            <div className="input-group">
               <input
                 type="email"
-                className="form-control sn-newsletter-input"
-                placeholder="Enter your email"
-                aria-label="Email address"
+                className="form-control"
+                placeholder="Email Address"
               />
-              <button className="btn btn-gold sn-newsletter-btn" type="submit">
-                Subscribe
-              </button>
-            </form>
+
+              <button className="btn btn-warning">Subscribe</button>
+            </div>
+
+            <div className="d-flex gap-2 mt-4 flex-wrap">
+              <VisaIcon />
+              <MastercardIcon />
+              <PayPalIcon />
+              <ApplePayIcon />
+              <GPayIcon />
+            </div>
           </div>
         </div>
 
-        <div className="sn-footer-bottom d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 py-4 mt-5">
-          <p className="small mb-0">&copy; {new Date().getFullYear()} ShopNest. All rights reserved.</p>
-          <div className="d-flex align-items-center gap-2 flex-wrap">
-            <VisaIcon />
-            <MastercardIcon />
-            <PayPalIcon />
-            <ApplePayIcon />
-            <GPayIcon />
-          </div>
+        <hr className="border-secondary my-4" />
+
+        <div className="d-flex justify-content-between flex-wrap">
+          <span className="opacity-75">
+            © {new Date().getFullYear()} ShopNest.
+          </span>
+
+          <span className="opacity-75">Built with React & FakeStore API</span>
         </div>
       </div>
     </footer>
-  )
+  );
 }
 
-export default Footer
+export default Footer;

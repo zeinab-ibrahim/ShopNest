@@ -16,7 +16,7 @@ export default function Login() {
 
     if (success) {
       alert("Login Successfully");
-      navigate("/");
+      navigate("/home");;
     } else {
       alert("Invalid Email or Password");
     }

@@ -1,119 +1,137 @@
-import { Link } from 'react-router-dom'
-import { useState } from 'react'
-
-const navLinks = [
-  { label: 'Home', to: '/' },
-  { label: 'Shop', to: '/' },
-  { label: 'Categories', to: '/' },
-  { label: 'Deals', to: '/' },
-  { label: 'About Us', to: '/' },
-]
+import { Link } from "react-router-dom";
+import { useState } from "react";
+import { useProducts } from "../hooks/useProducts";
+import { useWishlist } from "../context/WishlistContext";
 
 function Navbar({ cartCount = 0 }) {
-  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  const { categories, searchTerm, setSearchTerm } = useProducts();
+
+  const { wishlist } = useWishlist();
+
   return (
-    <header className="sn-navbar bg-white sticky-top">
-      <nav className="navbar navbar-expand-lg py-3">
-        <div className="container">
-          <Link to="/" className="navbar-brand d-flex align-items-center gap-2 fw-800 fs-4">
-            <span className="sn-logo-icon">
-              <i className="bi bi-bag-fill"></i>
-            </span>
-            ShopNest
-          </Link>
+    <header className="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+      <div className="container">
+        <Link to="/home" className="navbar-brand fw-bold fs-3 text-warning">
+          ShopNest
+        </Link>
 
-          {/* Mobile-only: wishlist + cart stay visible next to the hamburger toggle */}
-          <div className="d-flex align-items-center gap-1">
-            <button className="sn-icon-btn d-lg-none" type="button" aria-label="Wishlist">
-              <i className="bi bi-heart"></i>
-            </button>
+        <button
+          className="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbar"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
 
-            <button className="sn-icon-btn d-lg-none" type="button" aria-label="Cart">
-              <i className="bi bi-bag"></i>
-              {cartCount > 0 && <span className="sn-icon-badge">{cartCount}</span>}
-            </button>
+        <div className="collapse navbar-collapse" id="navbar">
+          <ul className="navbar-nav mx-auto">
+            <li className="nav-item">
+              <Link className="nav-link" to="/home">
+                Home
+              </Link>
+            </li>
 
+            <li className="nav-item">
+              <Link className="nav-link" to="/shop">
+                Shop
+              </Link>
+            </li>
+
+            <li className="nav-item dropdown">
+              <a
+                className="nav-link dropdown-toggle"
+                href="#"
+                data-bs-toggle="dropdown"
+              >
+                Categories
+              </a>
+
+              <ul className="dropdown-menu">
+                {categories
+                  .filter((cat) => cat !== "All")
+                  .map((category) => (
+                    <li key={category}>
+                      <Link
+                        className="dropdown-item text-capitalize"
+                        to={`/shop?category=${encodeURIComponent(category)}`}
+                      >
+                        {category}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </li>
+          </ul>
+
+          <div className="d-flex align-items-center gap-3">
+            {searchOpen && (
+              <input
+                type="text"
+                className="form-control"
+                placeholder="Search..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                style={{
+                  width: 220,
+                }}
+              />
+            )}
 
             <button
-              className="navbar-toggler"
-              type="button"
-              data-bs-toggle="collapse"
-              data-bs-target="#snNavbarContent"
-              aria-controls="snNavbarContent"
-              aria-expanded="false"
-              aria-label="Toggle navigation"
+              className="btn btn-light"
+              onClick={() => setSearchOpen(!searchOpen)}
             >
-              <span className="navbar-toggler-icon"></span>
+              <i className="bi bi-search"></i>
+            </button>
+
+            {/* Wishlist */}
+
+            <Link to="/favorites" className="btn btn-light position-relative">
+              <i className="bi bi-heart"></i>
+
+              {wishlist.length > 0 && (
+                <span
+                  className="
+                  position-absolute 
+                  top-0 
+                  start-100 
+                  translate-middle 
+                  badge 
+                  rounded-pill 
+                  bg-danger"
+                >
+                  {wishlist.length}
+                </span>
+              )}
+            </Link>
+
+            {/* Cart */}
+
+            <button className="btn btn-warning position-relative">
+              <i className="bi bi-cart3"></i>
+
+              {cartCount > 0 && (
+                <span
+                  className="
+                  position-absolute 
+                  top-0 
+                  start-100 
+                  translate-middle 
+                  badge 
+                  rounded-pill 
+                  bg-danger"
+                >
+                  {cartCount}
+                </span>
+              )}
             </button>
           </div>
-
-          <div className="collapse navbar-collapse" id="snNavbarContent">
-            <ul className="navbar-nav mx-auto my-3 my-lg-0">
-              {navLinks.map((link) => (
-                <li className="nav-item" key={link.label}>
-                  <Link
-                    to={link.to}
-                      className="nav-link sn-nav-link"         
-                    >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className="d-flex align-items-center gap-2">
-              {searchOpen ? (
-                <div className="sn-desktop-search d-none d-lg-flex">
-                  <i className="bi bi-search"></i>
-
-                  <input
-                    type="text"
-                    placeholder="Search products..."
-                    autoFocus
-                  />
-
-                  <button
-                    type="button"
-                    onClick={() => setSearchOpen(false)}
-                    aria-label="Close search"
-                  >
-                    <i className="bi bi-x"></i>
-                  </button>
-                </div>
-              ) : (
-                <button
-                  className="sn-icon-btn d-none d-lg-inline-flex"
-                  type="button"
-                  aria-label="Search"
-                  onClick={() => setSearchOpen(true)}
-                  >
-                 <i className="bi bi-search"></i>
-                </button>
-                )}
-
-              <button
-                className="sn-icon-btn d-none d-lg-inline-flex"
-                type="button"
-                aria-label="Wishlist"
-              >
-                <i className="bi bi-heart"></i>
-              </button>
-
-              <button
-                className="sn-icon-btn d-none d-lg-inline-flex"
-                type="button"
-                aria-label="Cart"
-              >
-                <i className="bi bi-bag"></i>
-                {cartCount > 0 && <span className="sn-icon-badge">{cartCount}</span>}
-              </button>
-
-            </div>
-          </div>
         </div>
-      </nav>
+      </div>
     </header>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;
