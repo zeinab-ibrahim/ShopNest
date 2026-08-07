@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Favorites from "./pages/Favorites";
+import Cart from "./components/Cart";
 import ProductListing from "./pages/ProductListing";
 import ProductDetails from "./pages/ProductDetails";
 
@@ -57,9 +58,12 @@ function App() {
         <Route path="/product/:id" element={<ProductDetails />} />
 
         <Route path="/favorites" element={<Favorites />} />
+
+        <Route path="/cart" element={<Cart />} />
       </Route>
     </Routes>
   );
 }
 
 export default App;
+

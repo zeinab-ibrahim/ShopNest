@@ -1,5 +1,6 @@
+
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 
 import { Star, Heart, ShoppingCart } from "lucide-react";
@@ -8,9 +9,9 @@ import { useWishlist } from "../context/WishlistContext";
 
 function ProductDetails() {
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const [product, setProduct] = useState(null);
-
   const [loading, setLoading] = useState(true);
 
   const { toggleWishlist, isWishlisted } = useWishlist();
@@ -19,7 +20,7 @@ function ProductDetails() {
     async function getProduct() {
       try {
         const { data } = await axios.get(
-          `https://fakestoreapi.com/products/${id}`,
+          `https://fakestoreapi.com/products/${id}`
         );
 
         setProduct(data);
@@ -33,10 +34,46 @@ function ProductDetails() {
     getProduct();
   }, [id]);
 
+  const handleAddToCart = () => {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const existingProduct = cart.find((item) => item.id === product.id);
+
+    let updatedCart;
+
+    if (existingProduct) {
+      updatedCart = cart.map((item) =>
+        item.id === product.id
+          ? { ...item, quantity: (item.quantity || 1) + 1 }
+          : item
+      );
+    } else {
+      updatedCart = [
+        ...cart,
+        {
+          ...product,
+          quantity: 1,
+        },
+      ];
+    }
+
+    localStorage.setItem("cart", JSON.stringify(updatedCart));
+
+    navigate("/cart");
+  };
+
   if (loading) {
     return (
       <div className="container py-5 text-center">
-        <div className="spinner-border text-warning"></div>
+        <div className="spinner-border text-warning" role="status"></div>
+      </div>
+    );
+  }
+
+  if (!product) {
+    return (
+      <div className="container py-5 text-center">
+        <h3>Product not found</h3>
       </div>
     );
   }
@@ -45,7 +82,6 @@ function ProductDetails() {
     <section className="container py-5">
       <div className="row g-5 align-items-center">
         {/* Image */}
-
         <div className="col-lg-6">
           <div className="bg-white rounded-4 shadow-sm p-5 text-center">
             <img
@@ -61,7 +97,6 @@ function ProductDetails() {
         </div>
 
         {/* Info */}
-
         <div className="col-lg-6">
           <span className="badge bg-warning text-dark text-capitalize px-3 py-2">
             {product.category}
@@ -74,10 +109,14 @@ function ProductDetails() {
 
             <strong>{product.rating.rate}</strong>
 
-            <span className="text-muted">({product.rating.count} Reviews)</span>
+            <span className="text-muted">
+              ({product.rating.count} Reviews)
+            </span>
           </div>
 
-          <h2 className="text-warning fw-bold mb-4">${product.price}</h2>
+          <h2 className="text-warning fw-bold mb-4">
+            ${product.price}
+          </h2>
 
           <p
             className="text-secondary"
@@ -89,7 +128,10 @@ function ProductDetails() {
           </p>
 
           <div className="d-flex gap-3 mt-5">
-            <button className="btn btn-warning px-5">
+            <button
+              className="btn btn-warning px-5"
+              onClick={handleAddToCart}
+            >
               <ShoppingCart size={18} className="me-2" />
               Add To Cart
             </button>
@@ -112,3 +154,4 @@ function ProductDetails() {
 }
 
 export default ProductDetails;
+
