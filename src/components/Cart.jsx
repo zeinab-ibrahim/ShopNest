@@ -246,14 +246,6 @@ function Cart() {
               </strong>
             </div>
 
-            {/* Checkout */}
-            <button
-              type="button"
-              className="checkout-button"
-            >
-              🔒 Proceed to Checkout
-            </button>
-
             {/* Continue Shopping */}
             <button
               type="button"

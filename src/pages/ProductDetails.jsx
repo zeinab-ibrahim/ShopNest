@@ -1,6 +1,5 @@
-
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import axios from "axios";
 
 import { Star, Heart, ShoppingCart } from "lucide-react";
@@ -9,7 +8,6 @@ import { useWishlist } from "../context/WishlistContext";
 
 function ProductDetails() {
   const { id } = useParams();
-  const navigate = useNavigate();
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -35,16 +33,23 @@ function ProductDetails() {
   }, [id]);
 
   const handleAddToCart = () => {
+    if (!product) return;
+
     const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-    const existingProduct = cart.find((item) => item.id === product.id);
+    const existingProduct = cart.find(
+      (item) => item.id === product.id
+    );
 
     let updatedCart;
 
     if (existingProduct) {
       updatedCart = cart.map((item) =>
         item.id === product.id
-          ? { ...item, quantity: (item.quantity || 1) + 1 }
+          ? {
+              ...item,
+              quantity: (item.quantity || 1) + 1,
+            }
           : item
       );
     } else {
@@ -59,13 +64,14 @@ function ProductDetails() {
 
     localStorage.setItem("cart", JSON.stringify(updatedCart));
 
-    navigate("/cart");
+    // Update cart counter in Navbar
+    window.dispatchEvent(new Event("cartUpdated"));
   };
 
   if (loading) {
     return (
       <div className="container py-5 text-center">
-        <div className="spinner-border text-warning" role="status"></div>
+        <p>Loading...</p>
       </div>
     );
   }
@@ -80,20 +86,18 @@ function ProductDetails() {
 
   return (
     <section className="container py-5">
-      <div className="row g-5 align-items-center">
+      <div className="row align-items-center g-5">
         {/* Image */}
-        <div className="col-lg-6">
-          <div className="bg-white rounded-4 shadow-sm p-5 text-center">
-            <img
-              src={product.image}
-              alt={product.title}
-              className="img-fluid"
-              style={{
-                maxHeight: "420px",
-                objectFit: "contain",
-              }}
-            />
-          </div>
+        <div className="col-lg-6 text-center">
+          <img
+            src={product.image}
+            alt={product.title}
+            className="img-fluid"
+            style={{
+              maxHeight: "420px",
+              objectFit: "contain",
+            }}
+          />
         </div>
 
         {/* Info */}
@@ -105,7 +109,11 @@ function ProductDetails() {
           <h1 className="fw-bold my-4">{product.title}</h1>
 
           <div className="d-flex align-items-center gap-2 mb-4">
-            <Star size={20} fill="#f6a821" stroke="#f6a821" />
+            <Star
+              size={20}
+              fill="#f6a821"
+              stroke="#f6a821"
+            />
 
             <strong>{product.rating.rate}</strong>
 
@@ -142,8 +150,16 @@ function ProductDetails() {
             >
               <Heart
                 size={18}
-                fill={isWishlisted(product.id) ? "red" : "none"}
-                color={isWishlisted(product.id) ? "red" : "black"}
+                fill={
+                  isWishlisted(product.id)
+                    ? "red"
+                    : "none"
+                }
+                color={
+                  isWishlisted(product.id)
+                    ? "red"
+                    : "black"
+                }
               />
             </button>
           </div>
