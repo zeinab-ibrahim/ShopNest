@@ -6,20 +6,21 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Favorites from "./pages/Favorites";
-import Cart from "./components/Cart";
 import ProductListing from "./pages/ProductListing";
 import ProductDetails from "./pages/ProductDetails";
 
+import Cart from "./components/Cart";
+import Checkout from "./pages/Checkout";
+
 import ProtectedRoute from "./components/ProtectedRoute";
 
-import useAuth from "./hooks/useAuth";
-
 function App() {
-  const { user } = useAuth();
+  const user = localStorage.getItem("currentUser");
 
   return (
     <Routes>
-      {/* البداية */}
+      {/* ================= START ================= */}
+
       <Route
         path="/"
         element={
@@ -31,19 +32,20 @@ function App() {
         }
       />
 
-      {/* Login */}
+      {/* ================= AUTH ================= */}
+
       <Route
         path="/login"
         element={user ? <Navigate to="/home" replace /> : <Login />}
       />
 
-      {/* Signup */}
       <Route
         path="/signup"
         element={user ? <Navigate to="/home" replace /> : <Signup />}
       />
 
-      {/* الصفحات المحمية */}
+      {/* ================= PROTECTED PAGES ================= */}
+
       <Route
         element={
           <ProtectedRoute>
@@ -60,10 +62,11 @@ function App() {
         <Route path="/favorites" element={<Favorites />} />
 
         <Route path="/cart" element={<Cart />} />
+
+        <Route path="/checkout" element={<Checkout />} />
       </Route>
     </Routes>
   );
 }
 
 export default App;
-
