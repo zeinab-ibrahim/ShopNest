@@ -25,13 +25,10 @@ function Home() {
 
   return (
     <>
-      {/* Hero */}
       <Hero products={products} />
 
-      {/* Products Slider */}
       <FeatureStrip />
 
-      {/* Categories */}
       <section className="container my-5">
         <div className="d-flex justify-content-between align-items-center mb-4">
           <h2 className="fw-bold">Shop by Category</h2>
@@ -53,7 +50,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Best Selling */}
       <section className="container my-5">
         <div className="d-flex justify-content-between align-items-center mb-4">
           <h2 className="fw-bold">Best Selling Products</h2>

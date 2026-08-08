@@ -59,10 +59,10 @@ function Cart() {
   const itemsCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <section className="py-5">
+    <section className="cart-page py-5">
       <div className="container">
-        <div className="mb-5">
-          <h1 className="cart-title">Your Cart ({itemsCount})</h1>
+        <div className="mb-4">
+          <h1>Your Cart ({itemsCount})</h1>
 
           <p className="cart-subtitle mb-0">
             Review your items and proceed to checkout
