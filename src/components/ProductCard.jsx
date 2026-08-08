@@ -10,7 +10,6 @@ export default function ProductCard({ product }) {
 
   return (
     <div className="card border-0 shadow-sm h-100 position-relative">
-      {/* Favorite Button */}
       <button
         className="btn btn-light position-absolute top-0 end-0 m-3 rounded-circle"
         onClick={() => toggleWishlist(product)}
@@ -22,7 +21,6 @@ export default function ProductCard({ product }) {
         />
       </button>
 
-      {/* Product Image */}
       <img
         src={product.image}
         alt={product.title}

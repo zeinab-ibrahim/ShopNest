@@ -3,7 +3,6 @@ import { Search, X } from "lucide-react";
 export default function SearchBar({ value, onChange }) {
   return (
     <div className="position-relative w-100">
-      {/* Search Icon */}
       <Search
         size={18}
         className="position-absolute text-secondary"

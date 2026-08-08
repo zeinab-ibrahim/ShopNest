@@ -19,8 +19,6 @@ function App() {
 
   return (
     <Routes>
-      {/* ================= START ================= */}
-
       <Route
         path="/"
         element={
@@ -32,8 +30,6 @@ function App() {
         }
       />
 
-      {/* ================= AUTH ================= */}
-
       <Route
         path="/login"
         element={user ? <Navigate to="/home" replace /> : <Login />}
@@ -43,8 +39,6 @@ function App() {
         path="/signup"
         element={user ? <Navigate to="/home" replace /> : <Signup />}
       />
-
-      {/* ================= PROTECTED PAGES ================= */}
 
       <Route
         element={

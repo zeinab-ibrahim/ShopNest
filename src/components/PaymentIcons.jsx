@@ -1,7 +1,3 @@
-// Small colored "card" badges for the footer payment strip. These are drawn as plain
-// rounded-rect + wordmark/shape badges (not the official logo artwork) using each
-// brand's recognizable colors, so no external icon font or image request is needed.
-
 function Badge({ children, bg }) {
   return (
     <svg

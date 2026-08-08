@@ -6,7 +6,6 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Login
   const login = (email, password) => {
     const users = JSON.parse(localStorage.getItem("users")) || [];
 
@@ -24,7 +23,6 @@ export function AuthProvider({ children }) {
     return true;
   };
 
-  // Signup
   const signup = (newUser) => {
     const users = JSON.parse(localStorage.getItem("users")) || [];
 
@@ -44,13 +42,11 @@ export function AuthProvider({ children }) {
     return true;
   };
 
-  // Logout
   const logout = () => {
     setUser(null);
     localStorage.removeItem("currentUser");
   };
 
-  // Check if user is already logged in
   useEffect(() => {
     const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 

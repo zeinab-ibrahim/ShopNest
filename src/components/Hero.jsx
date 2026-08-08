@@ -1,11 +1,7 @@
 import { Link } from "react-router-dom";
-import { Heart } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useWishlist } from "../context/WishlistContext";
 
 function Hero({ products }) {
-  const { toggleWishlist, isWishlisted } = useWishlist();
-
   const [currentIndex, setCurrentIndex] = useState(0);
   const [fade, setFade] = useState(true);
 
@@ -38,10 +34,8 @@ function Hero({ products }) {
         }}
       >
         {/* Left */}
-        <div className="col-lg-6 p-5 text-white">
-          <span className="badge bg-warning text-dark px-3 py-2 mb-4">
-            Premium Shopping
-          </span>
+        <div className="col-lg-6 text-white p-5">
+          <span className="text-warning fw-semibold">Premium Shopping</span>
 
           <h1
             className="fw-bold mb-4"
@@ -87,13 +81,11 @@ function Hero({ products }) {
               className="img-fluid"
               style={{
                 maxHeight: "380px",
+                width: "100%",
                 objectFit: "contain",
                 cursor: "pointer",
-
                 transition: "all .8s ease",
-
                 opacity: fade ? 1 : 0,
-
                 transform: fade
                   ? "translateX(0px) scale(1)"
                   : "translateX(40px) scale(.95)",

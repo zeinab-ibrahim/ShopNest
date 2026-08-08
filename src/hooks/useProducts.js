@@ -11,7 +11,6 @@ export function useProducts() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [priceRange, setPriceRange] = useState([0, 1000]);
 
-  /* Fetch products */
   useEffect(() => {
     let isCancelled = false;
 
@@ -46,19 +45,16 @@ export function useProducts() {
 
     fetchProducts();
 
-    /* Cleanup */
     return () => {
       isCancelled = true;
     };
   }, []);
 
-  /* Categories */
   const categories = useMemo(() => {
     const unique = new Set(products.map((p) => p.category));
     return ["All", ...Array.from(unique)];
   }, [products]);
 
-  /* Filter products */
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
       const matchesSearch = product.title

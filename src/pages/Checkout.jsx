@@ -16,20 +16,14 @@ function Checkout() {
     city: "",
   });
 
-  // ================= CALCULATIONS =================
-
   const subtotal = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0,
   );
 
   const shipping = 0;
-
   const tax = subtotal * 0.08;
-
   const total = subtotal + shipping + tax;
-
-  // ================= HANDLE INPUT =================
 
   const handleChange = (e) => {
     setFormData({
@@ -37,8 +31,6 @@ function Checkout() {
       [e.target.name]: e.target.value,
     });
   };
-
-  // ================= PLACE ORDER =================
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -51,29 +43,18 @@ function Checkout() {
 
     const order = {
       id: Date.now(),
-
       customer: formData,
-
       products: cartItems,
-
       subtotal,
-
       shipping,
-
       tax,
-
       total,
-
       createdAt: new Date().toISOString(),
     };
 
-    // Save last order
     localStorage.setItem("lastOrder", JSON.stringify(order));
-
-    // Remove cart
     localStorage.removeItem("cart");
 
-    // Update navbar cart counter
     window.dispatchEvent(new Event("cartUpdated"));
 
     alert("Order placed successfully!");
@@ -81,12 +62,10 @@ function Checkout() {
     navigate("/home");
   };
 
-  // ================= EMPTY CART =================
-
   if (cartItems.length === 0) {
     return (
-      <div className="container py-5 text-center">
-        <h2 className="fw-bold mb-3">Your Cart is Empty</h2>
+      <section className="container py-5 text-center">
+        <h2 className="fw-bold">Your Cart is Empty</h2>
 
         <p className="text-muted">
           Add some products before going to checkout.
@@ -98,14 +77,12 @@ function Checkout() {
         >
           Continue Shopping
         </button>
-      </div>
+      </section>
     );
   }
 
   return (
     <section className="container py-5">
-      {/* ================= HEADER ================= */}
-
       <div className="mb-5">
         <h1 className="fw-bold">Checkout</h1>
 
@@ -115,15 +92,11 @@ function Checkout() {
       </div>
 
       <div className="row g-5">
-        {/* ================= CUSTOMER INFORMATION ================= */}
-
         <div className="col-lg-7">
           <div className="card border-0 shadow-sm rounded-4 p-4">
             <h4 className="fw-bold mb-4">Customer Information</h4>
 
             <form onSubmit={handleSubmit}>
-              {/* Full Name */}
-
               <div className="mb-3">
                 <label className="form-label fw-semibold">Full Name</label>
 
@@ -137,8 +110,6 @@ function Checkout() {
                   required
                 />
               </div>
-
-              {/* Email */}
 
               <div className="mb-3">
                 <label className="form-label fw-semibold">Email</label>
@@ -154,8 +125,6 @@ function Checkout() {
                 />
               </div>
 
-              {/* Phone */}
-
               <div className="mb-3">
                 <label className="form-label fw-semibold">Phone Number</label>
 
@@ -169,8 +138,6 @@ function Checkout() {
                   required
                 />
               </div>
-
-              {/* Address */}
 
               <div className="mb-3">
                 <label className="form-label fw-semibold">Address</label>
@@ -186,8 +153,6 @@ function Checkout() {
                 />
               </div>
 
-              {/* City */}
-
               <div className="mb-4">
                 <label className="form-label fw-semibold">City</label>
 
@@ -201,8 +166,6 @@ function Checkout() {
                   required
                 />
               </div>
-
-              {/* Buttons */}
 
               <div className="d-flex gap-3">
                 <button
@@ -224,13 +187,9 @@ function Checkout() {
           </div>
         </div>
 
-        {/* ================= ORDER SUMMARY ================= */}
-
         <div className="col-lg-5">
           <div className="card border-0 shadow-sm rounded-4 p-4">
             <h4 className="fw-bold mb-4">Order Summary</h4>
-
-            {/* Products */}
 
             <div className="mb-4">
               {cartItems.map((item) => (
@@ -238,8 +197,6 @@ function Checkout() {
                   key={item.id}
                   className="d-flex align-items-center gap-3 mb-3"
                 >
-                  {/* Image */}
-
                   <div
                     className="bg-light rounded-3 p-2"
                     style={{
@@ -258,8 +215,6 @@ function Checkout() {
                     />
                   </div>
 
-                  {/* Info */}
-
                   <div className="flex-grow-1">
                     <h6 className="fw-semibold mb-1">
                       {item.title.length > 35
@@ -272,8 +227,6 @@ function Checkout() {
                     </small>
                   </div>
 
-                  {/* Item Total */}
-
                   <strong>${(item.price * item.quantity).toFixed(2)}</strong>
                 </div>
               ))}
@@ -281,23 +234,17 @@ function Checkout() {
 
             <hr />
 
-            {/* Subtotal */}
-
             <div className="d-flex justify-content-between mb-3">
               <span className="text-muted">Subtotal</span>
 
               <strong>${subtotal.toFixed(2)}</strong>
             </div>
 
-            {/* Shipping */}
-
             <div className="d-flex justify-content-between mb-3">
               <span className="text-muted">Shipping</span>
 
               <span className="text-success fw-semibold">Free</span>
             </div>
-
-            {/* Tax */}
 
             <div className="d-flex justify-content-between mb-3">
               <span className="text-muted">Tax (8%)</span>
@@ -306,8 +253,6 @@ function Checkout() {
             </div>
 
             <hr />
-
-            {/* Total */}
 
             <div className="d-flex justify-content-between align-items-center">
               <h5 className="fw-bold mb-0">Total</h5>
