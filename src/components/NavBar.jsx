@@ -18,10 +18,12 @@ function Navbar() {
 
   const updateCartCount = () => {
     try {
-      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const cart =
+        JSON.parse(localStorage.getItem("cart")) || [];
 
       const totalQuantity = cart.reduce(
-        (total, item) => total + Number(item.quantity || 1),
+        (total, item) =>
+          total + Number(item.quantity || 1),
         0
       );
 
@@ -35,10 +37,16 @@ function Navbar() {
   useEffect(() => {
     updateCartCount();
 
-    window.addEventListener("cartUpdated", updateCartCount);
+    window.addEventListener(
+      "cartUpdated",
+      updateCartCount
+    );
 
     return () => {
-      window.removeEventListener("cartUpdated", updateCartCount);
+      window.removeEventListener(
+        "cartUpdated",
+        updateCartCount
+      );
     };
   }, [location.pathname]);
 
@@ -49,12 +57,12 @@ function Navbar() {
 
   return (
     <header>
-      <nav className="navbar navbar-expand-lg bg-white shadow-sm">
-        <div className="container py-2">
+      <nav className="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
+        <div className="container">
           {/* Logo */}
           <Link
-            to="/home"
             className="navbar-brand fw-bold"
+            to="/home"
           >
             ShopNest
           </Link>
